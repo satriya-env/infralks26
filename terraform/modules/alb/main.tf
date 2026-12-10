@@ -73,7 +73,7 @@ resource "aws_lb_listener" "http" {
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.api.arn
+    target_group_arn = aws_lb_target_group.fe.arn
   }
 
   lifecycle {
@@ -87,7 +87,7 @@ resource "aws_lb_listener_rule" "api" {
 
   action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.fe.arn
+    target_group_arn = aws_lb_target_group.api.arn
   }
   condition {
     path_pattern { values = ["/api/*"] }
